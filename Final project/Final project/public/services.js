@@ -15,7 +15,7 @@ async function createService() {
     };
 
     try {
-        const response = await fetch('http://localhost:3002/auth/services', {
+        const response = await fetch('http://localhost:3000/auth/services', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data)
@@ -39,18 +39,18 @@ async function searchService() {
     try {
         let response;
         if (!id) {
-            // Получаем все сервисы
-            response = await fetch('http://localhost:3002/auth/services');
+            // Get all services
+            response = await fetch('http://localhost:3000/auth/services');
         } else {
-            // Получаем конкретный сервис
-            response = await fetch(`http://localhost:3002/auth/services/${id}`);
+            // Get specific service
+            response = await fetch(`http://localhost:3000/auth/services/${id}`);
         }
 
         if (response.ok) {
             const data = await response.json();
 
             if (!id) {
-                // Показываем список всех сервисов
+                // Show list of all services
                 let html = '<h3>All Services:</h3>';
                 data.forEach(service => {
                     html += `
@@ -64,7 +64,7 @@ async function searchService() {
                 searchResult.style.display = 'block';
                 showMessage(`Found ${data.length} services`, 'success');
             } else {
-                // Показываем один сервис
+                // Show one service
                 const service = data.service || data;
                 searchResult.innerHTML = `
                     <h3>Service Details:</h3>
@@ -101,7 +101,7 @@ async function updateService() {
     };
 
     try {
-        const response = await fetch(`http://localhost:3002/auth/services/${id}`, {
+        const response = await fetch(`http://localhost:3000/auth/services/${id}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data)
@@ -127,7 +127,7 @@ async function deleteService() {
     if (!confirm('Delete this service?')) return;
 
     try {
-        const response = await fetch(`http://localhost:3002/auth/services/${id}`, {
+        const response = await fetch(`http://localhost:3000/auth/services/${id}`, {
             method: 'DELETE'
         });
 

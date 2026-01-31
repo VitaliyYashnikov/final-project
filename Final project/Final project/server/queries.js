@@ -2,9 +2,9 @@
  * Authentication and Client Management Router
  * Routes for registration, authorization and client management
  */
-import express from 'express';
-import bcrypt from 'bcrypt';
-import dbSingleton from './dbSingleton.js';
+const express = require('express');
+const bcrypt = require('bcrypt');
+const dbSingleton = require('./dbSingleton.js');
 
 const router = express.Router();
 const db = dbSingleton.getConnection();
@@ -98,6 +98,15 @@ router.post('/login', (req, res) => {
             }
 
             if (isMatch) {
+                // Create session
+                req.session.user = {
+                    id: results[0].id,
+                    username: results[0].username,
+                    fullname: results[0].fullName,
+                    email: results[0].email,
+                    userType: results[0].userType
+                };
+
                 res.json({
                     message: 'Login successful',
                     user: {
@@ -112,6 +121,19 @@ router.post('/login', (req, res) => {
                 res.status(401).json({ error: 'Invalid credentials' });
             }
         });
+    });
+});
+
+/**
+ * GET /logout - End user session
+ * Returns: Success message
+ */
+router.get('/logout', (req, res) => {
+    req.session.destroy(err => {
+        if (err) {
+            return res.status(500).json({ error: 'Error terminating session' });
+        }
+        res.json({ message: 'Session ended successfully' });
     });
 });
 
@@ -158,7 +180,7 @@ router.get('/users/:id', (req, res) => {
 });
 
 /**
- * PUT /clients/:id - Update client data
+ * PUT /users/:id - Update client data
  * Parameters: id, username, fullName, phoneNumber, email, userType
  * Returns: Success message or error
  */
@@ -185,8 +207,8 @@ router.put('/users/:id', (req, res) => {
 });
 
 /**
- * DELETE /clients/:id - Delete client
- * Parameters: id - Client ID
+ * DELETE /user/:id - Delete user
+ * Parameters: id - user ID
  * Returns: Success message or error
  */
 router.delete('/users/:id', (req, res) => {
@@ -220,13 +242,7 @@ router.delete('/users/:id', (req, res) => {
  */
 router.get('/meetings', (req, res) => {
     const query = `
-        SELECT m.*, 
-               c.username as clientName, c.fullName as clientFullName,
-               w.username as workerName, w.fullName as workerFullName
-        FROM meetings m
-        LEFT JOIN users c ON m.clientId = c.id
-        LEFT JOIN users w ON m.workerId = w.id
-        ORDER BY m.meetingDate DESC, m.startTime DESC
+        SELECT * FROM meetings
     `;
 
     db.query(query, (err, results) => {
@@ -483,4 +499,4 @@ router.delete('/services/:id', (req, res) => {
     });
 });
 
-export default router;
+module.exports = router;

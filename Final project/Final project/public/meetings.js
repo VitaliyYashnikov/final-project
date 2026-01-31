@@ -18,7 +18,7 @@ async function createMeeting() {
     };
 
     try {
-        const response = await fetch('http://localhost:3002/auth/meetings', {
+        const response = await fetch('http://localhost:3000/auth/meetings', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data)
@@ -42,18 +42,18 @@ async function searchMeeting() {
     try {
         let response;
         if (!id) {
-            // Получаем все встречи
-            response = await fetch('http://localhost:3002/auth/meetings');
+            // Get all meetings
+            response = await fetch('http://localhost:3000/auth/meetings');
         } else {
-            // Получаем конкретную встречу
-            response = await fetch(`http://localhost:3002/auth/meetings/${id}`);
+            // Get specific meeting
+            response = await fetch(`http://localhost:3000/auth/meetings/${id}`);
         }
 
         if (response.ok) {
             const data = await response.json();
 
             if (!id) {
-                // Показываем список всех встреч
+                // Show list of all meetings
                 let html = '<h3>All Meetings:</h3>';
                 data.forEach(meeting => {
                     html += `
@@ -68,7 +68,7 @@ async function searchMeeting() {
                 searchResult.style.display = 'block';
                 showMessage(`Found ${data.length} meetings`, 'success');
             } else {
-                // Показываем одну встречу
+                // Show one meeting
                 const meeting = data.meeting || data;
                 searchResult.innerHTML = `
                     <h3>Meeting Details:</h3>
@@ -111,7 +111,7 @@ async function updateMeeting() {
     };
 
     try {
-        const response = await fetch(`http://localhost:3002/auth/meetings/${id}`, {
+        const response = await fetch(`http://localhost:3000/auth/meetings/${id}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data)
@@ -137,7 +137,7 @@ async function deleteMeeting() {
     if (!confirm('Delete this meeting?')) return;
 
     try {
-        const response = await fetch(`http://localhost:3002/auth/meetings/${id}`, {
+        const response = await fetch(`http://localhost:3000/auth/meetings/${id}`, {
             method: 'DELETE'
         });
 

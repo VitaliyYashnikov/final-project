@@ -34,7 +34,7 @@ document.getElementById('authForm').addEventListener('submit', async (e) => {
         const userType = document.getElementById('userType').value;
 
         try {
-            const response = await fetch('http://localhost:3002/auth/register', {
+            const response = await fetch('http://localhost:3000/auth/register', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ username, password, fullName, email, phoneNumber, userType })
@@ -61,7 +61,7 @@ document.getElementById('authForm').addEventListener('submit', async (e) => {
         }
     } else {
         try {
-            const response = await fetch('http://localhost:3002/auth/login', {
+            const response = await fetch('http://localhost:3000/auth/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ username, password })

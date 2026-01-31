@@ -1,5 +1,5 @@
 //dbSingleton.js 
-import mysql from 'mysql2';
+const mysql = require('mysql2');
 
 let connection; // Variable for storing a single connection
 
@@ -36,4 +36,4 @@ const dbSingleton = {
     },
 };
 
-export default dbSingleton;
+module.exports = dbSingleton;

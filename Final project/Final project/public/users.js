@@ -13,18 +13,18 @@ async function searchUser() {
     try {
         let response;
         if (!id) {
-            // Если ID пустой - получаем всех пользователей
-            response = await fetch('http://localhost:3002/auth/users');
+            // If ID is empty - get all users
+            response = await fetch('http://localhost:3000/auth/users');
         } else {
-            // Если ID указан - ищем конкретного пользователя
-            response = await fetch(`http://localhost:3002/auth/users/${id}`);
+            // If ID is specified - search for specific user
+            response = await fetch(`http://localhost:3000/auth/users/${id}`);
         }
 
         if (response.ok) {
             const data = await response.json();
 
             if (!id) {
-                // Показываем список всех пользователей
+                // Show list of all users
                 let html = '<h3>All Users:</h3>';
                 data.forEach(user => {
                     html += `
@@ -39,7 +39,7 @@ async function searchUser() {
                 searchResult.style.display = 'block';
                 showMessage(`Found ${data.length} users`, 'success');
             } else {
-                // Показываем одного пользователя
+                // Show one user
                 const client = data.client || data;
                 searchResult.innerHTML = `
                     <h3>User Details:</h3>
@@ -79,7 +79,7 @@ async function updateUser() {
     };
 
     try {
-        const response = await fetch(`http://localhost:3002/auth/users/${id}`, {
+        const response = await fetch(`http://localhost:3000/auth/users/${id}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data)
@@ -105,7 +105,7 @@ async function deleteUser() {
     if (!confirm('Delete this user?')) return;
 
     try {
-        const response = await fetch(`http://localhost:3002/auth/users/${id}`, {
+        const response = await fetch(`http://localhost:3000/auth/users/${id}`, {
             method: 'DELETE'
         });
 

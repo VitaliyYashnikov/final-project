@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meetings Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="content-box">
+            <h1>Meetings Management</h1>
+
+            <div class="navigation">
+                <a href="index.html" class="nav-btn">Home</a>
+                <a href="users.html" class="nav-btn">Users</a>
+                <a href="services.html" class="nav-btn">Services</a>
+                <button onclick="logout()" class="nav-btn">Logout</button>
+            </div>
+
+            <div class="form">
+                <input type="number" id="meetingId" placeholder="Meeting ID">
+                <input type="number" id="clientId" placeholder="Client ID">
+                <input type="number" id="workerId" placeholder="Worker ID">
+                <input type="number" id="serviceId" placeholder="Service ID">
+                <input type="date" id="meetingDate" placeholder="Meeting Date">
+                <input type="time" id="startTime" placeholder="Start Time">
+                <input type="time" id="endTime" placeholder="End Time">
+                <select id="status">
+                    <option value="scheduled">Scheduled</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+
+                <div class="button-group">
+                    <button onclick="createMeeting()" class="btn-create">Create</button>
+                    <button onclick="searchMeeting()" class="btn-search">Search</button>
+                    <button onclick="updateMeeting()" class="btn-update">Update</button>
+                    <button onclick="deleteMeeting()" class="btn-delete">Delete</button>
+                </div>
+
+                <p id="message"></p>
+
+                <div id="searchResult"
+                    style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px; display: none;">
+                    <h3>Meeting Details:</h3>
+                    <p><strong>ID:</strong> <span id="resultId"></span></p>
+                    <p><strong>Client ID:</strong> <span id="resultClientId"></span></p>
+                    <p><strong>Worker ID:</strong> <span id="resultWorkerId"></span></p>
+                    <p><strong>Service ID:</strong> <span id="resultServiceId"></span></p>
+                    <p><strong>Date:</strong> <span id="resultDate"></span></p>
+                    <p><strong>Time:</strong> <span id="resultTime"></span></p>
+                    <p><strong>Status:</strong> <span id="resultStatus"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="meetings.js"></script>
+</body>
+
+</html>

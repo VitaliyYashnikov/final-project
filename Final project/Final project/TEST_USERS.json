@@ -1,0 +1,29 @@
+{
+    "testUsers": [
+        {
+            "username": "Sara",
+            "password": "Sara123",
+            "email": "vitaliy.yashnikov@gmail.com",
+            "phoneNumber": "537770853",
+            "fullName": "Sara Conor",
+            "userType": "admin"
+        },
+        {
+            "username": "alice",
+            "password": "Alice123",
+            "email": "alice@test.com",
+            "phoneNumber": "501111111",
+            "fullName": "Alice Johnson",
+            "userType": "admin"
+        },
+        {
+            "username": "charlie",
+            "password": "Charlie123",
+            "email": "charlie@test.com",
+            "phoneNumber": "503333333",
+            "fullName": "Charlie Brown",
+            "userType": "client"
+        }
+    ],
+    "note": "Password requirements: at least one uppercase, one lowercase, and one number"
+}

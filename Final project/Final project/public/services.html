@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="content-box">
+            <h1>Services Management</h1>
+
+            <div class="navigation">
+                <a href="index.html" class="nav-btn">Home</a>
+                <a href="users.html" class="nav-btn">Users</a>
+                <a href="meetings.html" class="nav-btn">Meetings</a>
+                <button onclick="logout()" class="nav-btn">Logout</button>
+            </div>
+
+            <div class="form">
+                <input type="number" id="serviceId" placeholder="Service ID">
+                <input type="text" id="serviceName" placeholder="Service Name">
+                <input type="text" id="description" placeholder="Description">
+                <input type="number" id="price" placeholder="Price">
+                <input type="number" id="duration" placeholder="Duration (minutes)">
+
+                <div class="button-group">
+                    <button onclick="createService()" class="btn-create">Create</button>
+                    <button onclick="searchService()" class="btn-search">Search</button>
+                    <button onclick="updateService()" class="btn-update">Update</button>
+                    <button onclick="deleteService()" class="btn-delete">Delete</button>
+                </div>
+
+                <p id="message"></p>
+
+                <div id="searchResult"
+                    style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px; display: none;">
+                    <h3>Service Details:</h3>
+                    <p><strong>ID:</strong> <span id="resultId"></span></p>
+                    <p><strong>Service Name:</strong> <span id="resultServiceName"></span></p>
+                    <p><strong>Duration:</strong> <span id="resultDuration"></span> minutes</p>
+                    <p><strong>Price:</strong> $<span id="resultPrice"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="services.js"></script>
+</body>
+
+</html>

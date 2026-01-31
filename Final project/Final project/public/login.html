@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Business Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="form-box">
+            <h1 id="formTitle">Login</h1>
+
+            <form id="authForm">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+
+                <div id="registerFields" style="display: none;">
+                    <input type="text" id="fullName" placeholder="Full Name">
+                    <input type="email" id="email" placeholder="Email">
+                    <input type="tel" id="phoneNumber" placeholder="Phone Number">
+                    <select id="userType">
+                        <option value="client">Client</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="submitBtn">Login</button>
+                <p id="message"></p>
+            </form>
+
+            <button id="toggleBtn" class="toggle-btn">Don't have an account? Register</button>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="content-box">
+            <h1>Users Management</h1>
+
+            <div class="navigation">
+                <a href="index.html" class="nav-btn">Home</a>
+                <a href="meetings.html" class="nav-btn">Meetings</a>
+                <a href="services.html" class="nav-btn">Services</a>
+                <button onclick="logout()" class="nav-btn">Logout</button>
+            </div>
+
+            <div class="form">
+                <input type="number" id="userId" placeholder="User ID">
+                <input type="text" id="username" placeholder="Username">
+                <input type="text" id="fullName" placeholder="Full Name">
+                <input type="tel" id="phoneNumber" placeholder="Phone Number">
+                <input type="email" id="email" placeholder="Email">
+                <select id="userType">
+                    <option value="client">Client</option>
+                    <option value="admin">Admin</option>
+                </select>
+
+                <div class="button-group">
+                    <button onclick="searchUser()" class="btn-search">Search</button>
+                    <button onclick="updateUser()" class="btn-update">Update</button>
+                    <button onclick="deleteUser()" class="btn-delete">Delete</button>
+                </div>
+
+                <p id="message"></p>
+
+                <div id="searchResult"
+                    style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px; display: none;">
+                    <h3>User Details:</h3>
+                    <p><strong>ID:</strong> <span id="resultId"></span></p>
+                    <p><strong>Username:</strong> <span id="resultUsername"></span></p>
+                    <p><strong>Full Name:</strong> <span id="resultFullName"></span></p>
+                    <p><strong>Phone:</strong> <span id="resultPhone"></span></p>
+                    <p><strong>Email:</strong> <span id="resultEmail"></span></p>
+                    <p><strong>User Type:</strong> <span id="resultUserType"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="users.js"></script>
+</body>
+
+</html>

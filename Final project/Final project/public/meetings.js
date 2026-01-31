@@ -37,34 +37,58 @@ async function createMeeting() {
 
 async function searchMeeting() {
     const id = document.getElementById('meetingId').value;
-    if (!id) {
-        showMessage('Enter Meeting ID to search');
-        return;
-    }
+    const searchResult = document.getElementById('searchResult');
 
     try {
-        const response = await fetch(`http://localhost:3002/auth/meetings/${id}`);
+        let response;
+        if (!id) {
+            // Получаем все встречи
+            response = await fetch('http://localhost:3002/auth/meetings');
+        } else {
+            // Получаем конкретную встречу
+            response = await fetch(`http://localhost:3002/auth/meetings/${id}`);
+        }
+
         if (response.ok) {
             const data = await response.json();
-            const meeting = data.meeting || data;
 
-            // Показываем результат
-            document.getElementById('resultId').textContent = meeting.meetingId;
-            document.getElementById('resultClientId').textContent = meeting.clientId;
-            document.getElementById('resultWorkerId').textContent = meeting.workerId;
-            document.getElementById('resultServiceId').textContent = meeting.serviceId || 'N/A';
-            document.getElementById('resultDate').textContent = meeting.meetingDate.split('T')[0];
-            document.getElementById('resultTime').textContent = `${meeting.startTime} - ${meeting.endTime}`;
-            document.getElementById('resultStatus').textContent = meeting.status;
-            document.getElementById('searchResult').style.display = 'block';
-
-            showMessage('Meeting found', 'success');
+            if (!id) {
+                // Показываем список всех встреч
+                let html = '<h3>All Meetings:</h3>';
+                data.forEach(meeting => {
+                    html += `
+                        <div style="border-bottom: 1px solid #ddd; padding: 10px 0;">
+                            <p><strong>ID:</strong> ${meeting.meetingId} | <strong>Date:</strong> ${meeting.meetingDate.split('T')[0]}</p>
+                            <p><strong>Client ID:</strong> ${meeting.clientId} | <strong>Worker ID:</strong> ${meeting.workerId}</p>
+                            <p><strong>Time:</strong> ${meeting.startTime} - ${meeting.endTime} | <strong>Status:</strong> ${meeting.status}</p>
+                        </div>
+                    `;
+                });
+                searchResult.innerHTML = html;
+                searchResult.style.display = 'block';
+                showMessage(`Found ${data.length} meetings`, 'success');
+            } else {
+                // Показываем одну встречу
+                const meeting = data.meeting || data;
+                searchResult.innerHTML = `
+                    <h3>Meeting Details:</h3>
+                    <p><strong>ID:</strong> ${meeting.meetingId}</p>
+                    <p><strong>Client ID:</strong> ${meeting.clientId}</p>
+                    <p><strong>Worker ID:</strong> ${meeting.workerId}</p>
+                    <p><strong>Service ID:</strong> ${meeting.serviceId || 'N/A'}</p>
+                    <p><strong>Date:</strong> ${meeting.meetingDate.split('T')[0]}</p>
+                    <p><strong>Time:</strong> ${meeting.startTime} - ${meeting.endTime}</p>
+                    <p><strong>Status:</strong> ${meeting.status}</p>
+                `;
+                searchResult.style.display = 'block';
+                showMessage('Meeting found', 'success');
+            }
         } else {
-            document.getElementById('searchResult').style.display = 'none';
+            searchResult.style.display = 'none';
             showMessage('Meeting not found', 'error');
         }
     } catch (error) {
-        document.getElementById('searchResult').style.display = 'none';
+        searchResult.style.display = 'none';
         showMessage('Error: ' + error.message, 'error');
     }
 }

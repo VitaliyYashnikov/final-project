@@ -34,31 +34,54 @@ async function createService() {
 
 async function searchService() {
     const id = document.getElementById('serviceId').value;
-    if (!id) {
-        showMessage('Enter Service ID to search');
-        return;
-    }
+    const searchResult = document.getElementById('searchResult');
 
     try {
-        const response = await fetch(`http://localhost:3002/auth/services/${id}`);
+        let response;
+        if (!id) {
+            // Получаем все сервисы
+            response = await fetch('http://localhost:3002/auth/services');
+        } else {
+            // Получаем конкретный сервис
+            response = await fetch(`http://localhost:3002/auth/services/${id}`);
+        }
+
         if (response.ok) {
             const data = await response.json();
-            const service = data.service || data;
 
-            // Показываем результат
-            document.getElementById('resultId').textContent = service.serviceId;
-            document.getElementById('resultServiceName').textContent = service.serviceName;
-            document.getElementById('resultDuration').textContent = service.duration;
-            document.getElementById('resultPrice').textContent = service.price;
-            document.getElementById('searchResult').style.display = 'block';
-
-            showMessage('Service found', 'success');
+            if (!id) {
+                // Показываем список всех сервисов
+                let html = '<h3>All Services:</h3>';
+                data.forEach(service => {
+                    html += `
+                        <div style="border-bottom: 1px solid #ddd; padding: 10px 0;">
+                            <p><strong>ID:</strong> ${service.serviceId} | <strong>Name:</strong> ${service.serviceName}</p>
+                            <p><strong>Duration:</strong> ${service.duration} min | <strong>Price:</strong> $${service.price}</p>
+                        </div>
+                    `;
+                });
+                searchResult.innerHTML = html;
+                searchResult.style.display = 'block';
+                showMessage(`Found ${data.length} services`, 'success');
+            } else {
+                // Показываем один сервис
+                const service = data.service || data;
+                searchResult.innerHTML = `
+                    <h3>Service Details:</h3>
+                    <p><strong>ID:</strong> ${service.serviceId}</p>
+                    <p><strong>Service Name:</strong> ${service.serviceName}</p>
+                    <p><strong>Duration:</strong> ${service.duration} minutes</p>
+                    <p><strong>Price:</strong> $${service.price}</p>
+                `;
+                searchResult.style.display = 'block';
+                showMessage('Service found', 'success');
+            }
         } else {
-            document.getElementById('searchResult').style.display = 'none';
+            searchResult.style.display = 'none';
             showMessage('Service not found', 'error');
         }
     } catch (error) {
-        document.getElementById('searchResult').style.display = 'none';
+        searchResult.style.display = 'none';
         showMessage('Error: ' + error.message, 'error');
     }
 }

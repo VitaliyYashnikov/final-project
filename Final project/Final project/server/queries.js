@@ -33,33 +33,49 @@ router.post('/register', (req, res) => {
         return;
     }
 
-    bcrypt.genSalt(10, (err, salt) => {
+    // Check if user already exists
+    const checkQuery = 'SELECT id FROM users WHERE username = ? OR email = ?';
+    db.query(checkQuery, [username, email], (err, results) => {
         if (err) {
-            console.error('Error generating salt:', err);
-            res.status(500).json({ error: 'Error generating salt' });
+            console.error('Database error:', err);
+            res.status(500).json({ error: 'Database error' });
             return;
         }
 
-        // Hashing password with salt
-        bcrypt.hash(password, salt, (err, hashedPassword) => {
+        if (results.length > 0) {
+            res.status(409).json({ error: 'User with this username or email already exists' });
+            return;
+        }
+
+        // User doesn't exist, proceed with registration
+        bcrypt.genSalt(10, (err, salt) => {
             if (err) {
-                console.error('Error hashing password:', err);
-                res.status(500).json({ error: 'Error hashing password' });
+                console.error('Error generating salt:', err);
+                res.status(500).json({ error: 'Error generating salt' });
                 return;
             }
 
-            const query = 'INSERT INTO users (username, fullName, phoneNumber, email, userType, password) VALUES (?, ?, ?, ?, ?, ?)';
-            console.log('Executing query with values:', [username, fullName, phoneNumber, email, userType, '***']);
-
-            db.query(query, [username, fullName, phoneNumber, email, userType, hashedPassword], (err, results) => {
+            // Hashing password with salt
+            bcrypt.hash(password, salt, (err, hashedPassword) => {
                 if (err) {
-                    console.error('Database error:', err);
-                    res.status(500).json({ error: 'Database error', details: err.message });
+                    console.error('Error hashing password:', err);
+                    res.status(500).json({ error: 'Error hashing password' });
                     return;
                 }
 
-                console.log('User registered successfully with ID:', results.insertId);
-                res.json({ message: 'User registered successfully!', id: results.insertId });
+                const query = 'INSERT INTO users (username, fullName, phoneNumber, email, userType, password) VALUES (?, ?, ?, ?, ?, ?)';
+                console.log('Executing query with values:', [username, fullName, phoneNumber, email, userType, '***']);
+
+                db.query(query, [username, fullName, phoneNumber, email, userType, hashedPassword], (err, results) => {
+                    if (err) {
+                        console.error('Database error:', err);
+                        res.status(500).json({ error: 'Database error', details: err.message });
+                        return;
+                    }
+
+                    console.log('User registered successfully with ID:', results.insertId);
+                    res.json({ message: 'User registered successfully!', id: results.insertId });
+                });
             });
         });
     });
@@ -98,15 +114,6 @@ router.post('/login', (req, res) => {
             }
 
             if (isMatch) {
-                // Create session
-                req.session.user = {
-                    id: results[0].id,
-                    username: results[0].username,
-                    fullname: results[0].fullName,
-                    email: results[0].email,
-                    userType: results[0].userType
-                };
-
                 res.json({
                     message: 'Login successful',
                     user: {
@@ -121,19 +128,6 @@ router.post('/login', (req, res) => {
                 res.status(401).json({ error: 'Invalid credentials' });
             }
         });
-    });
-});
-
-/**
- * GET /logout - End user session
- * Returns: Success message
- */
-router.get('/logout', (req, res) => {
-    req.session.destroy(err => {
-        if (err) {
-            return res.status(500).json({ error: 'Error terminating session' });
-        }
-        res.json({ message: 'Session ended successfully' });
     });
 });
 
